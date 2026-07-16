@@ -1,0 +1,1 @@
+add,protected_div,sub,distance_to_exit,protected_div,secondary_blockers_count,sub,distance_to_exit,free_spaces_count,distance_to_exit,free_spaces_count,sub,sub,protected_div,mul
