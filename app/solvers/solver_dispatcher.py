@@ -1,4 +1,5 @@
 import os
+import sys
 import pickle
 from app.evolution.fitness import GEPHeuristicWrapper
 from app.evolution.engine import build_tree_from_gep
@@ -14,9 +15,24 @@ from app.solvers.solver_result import SolverResult
 # ==========================================
 # AI Heuristic Loaders
 # ==========================================
+
+def get_resource_path(relative_path):
+    """
+    Get absolute path to resource, works for normal development and for PyInstaller exe.
+    """
+    try:
+        # PyInstaller creates a temp folder and stores path in _MEIPASS
+        base_path = sys._MEIPASS
+    except AttributeError:
+        # Normal Python execution: use the root directory of the project
+        # Since this file is in app/solvers/, we go up 3 levels to the root
+        base_path = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+    return os.path.join(base_path, relative_path)
+
 def _load_gep_heuristic():
     """Loads the GEP linear genome from disk and builds its tree."""
-    filepath = "best_gep_genome.pkl"
+    filepath = get_resource_path("best_gep_genome.pkl")
     if not os.path.exists(filepath):
         raise FileNotFoundError(f"Missing '{filepath}'. Run the evolution training script first.")
     
@@ -28,7 +44,7 @@ def _load_gep_heuristic():
 
 def _load_classic_gp_heuristic():
     """Loads the Classic GP tree directly from disk."""
-    filepath = "best_classic_gp.pkl"
+    filepath = get_resource_path("best_classic_gp.pkl")
     if not os.path.exists(filepath):
         raise FileNotFoundError(f"Missing '{filepath}'. Run the evolution training script first.")
     
