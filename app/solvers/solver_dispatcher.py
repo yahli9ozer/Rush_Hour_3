@@ -46,7 +46,7 @@ def _load_gep_heuristic():
 
 def _load_classic_gp_heuristic():
     """Loads the Classic GP tree directly from disk."""
-    filepath = get_resource_path("best_classic_gp_tree.pkl")
+    filepath = get_resource_path("best_classic_gp.pkl")
     if not os.path.exists(filepath):
         raise FileNotFoundError(f"Missing '{filepath}'. Run the evolution training script first.")
     
