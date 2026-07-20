@@ -1,0 +1,3 @@
+([('main',
+   '/Users/yahlio/Documents/VS_Python_projects/Rush_Hour_3/dist/main',
+   'EXECUTABLE')],)
